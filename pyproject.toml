@@ -11,4 +11,4 @@ license={text="MIT"}
 authors=[{name="Syed Hafiz Ali"}]
 
 [tool.setuptools]
-py-modules=["multi_agent_logistics_sim"]
+py-modules=["multi_agent_logistics_sim", "auction_allocator"]
