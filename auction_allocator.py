@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from math import hypot, isfinite
 
-from multi_agent_logistics_sim import Agent, Task
+from multi_agent_logistics_sim import Agent, Task, _finite_float, prepare_allocation_inputs
 
 
 @dataclass(frozen=True)
@@ -13,28 +13,25 @@ class Bid:
     score: float
 
 
-def _finite(name: str, value: float) -> None:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value):
-        raise ValueError(f"{name} must be finite")
-
-
 def bid(agent: Agent, task: Task, *, load_penalty: float = 0.1) -> Bid | None:
-    for name, value in (("agent.x", agent.x), ("agent.y", agent.y),
-                        ("agent.remaining_capacity", agent.remaining_capacity),
-                        ("task.x", task.x), ("task.y", task.y), ("task.load", task.load),
-                        ("load_penalty", load_penalty)):
-        _finite(name, value)
-    if not agent.name or not task.task_id:
-        raise ValueError("agent name and task id must be non-empty")
-    if agent.remaining_capacity < 0 or task.load < 0 or load_penalty < 0:
-        raise ValueError("capacity, task load and load penalty must be non-negative")
+    load_penalty = _finite_float("load_penalty", load_penalty)
+    if load_penalty < 0:
+        raise ValueError("load_penalty must be non-negative")
+    if not isinstance(agent, Agent) or not isinstance(task, Task):
+        raise TypeError("bid requires Agent and Task values")
+    # Agent is intentionally mutable for internal allocation; validate direct
+    # callers again because an Agent may have changed since construction.
+    agent = Agent(agent.name, agent.x, agent.y, agent.remaining_capacity)
     if agent.remaining_capacity < task.load:
         return None
     travel = hypot(agent.x - task.x, agent.y - task.y)
     utilization_penalty = load_penalty * (
         task.load / max(agent.remaining_capacity, 1e-12)
     )
-    return Bid(agent.name, task.task_id, travel + utilization_penalty)
+    score = travel + utilization_penalty
+    if not isfinite(score):
+        raise OverflowError("bid score is not finite")
+    return Bid(agent.name, task.task_id, score)
 
 
 def auction_assign(
@@ -43,21 +40,20 @@ def auction_assign(
     *,
     load_penalty: float = 0.1,
 ) -> dict:
-    """Allocate tasks greedily; mutates agent position and remaining capacity."""
-    agent_names = [agent.name for agent in agents]
-    task_ids = [task.task_id for task in tasks]
-    if len(agent_names) != len(set(agent_names)):
-        raise ValueError("agent names must be unique")
-    if len(task_ids) != len(set(task_ids)):
-        raise ValueError("task ids must be unique")
+    working_agents = prepare_allocation_inputs(agents, tasks)
+    load_penalty = _finite_float("load_penalty", load_penalty)
+    if load_penalty < 0:
+        raise ValueError("load_penalty must be non-negative")
     assignments: dict[str, str] = {}
     winning_bids: dict[str, float] = {}
     unassigned: list[str] = []
 
+    # Sequential greedy auction: each task is allocated in task-id order.
+    # This is a heuristic, not a globally optimal combinatorial auction.
     for task in sorted(tasks, key=lambda t: t.task_id):
         candidates = [
             candidate
-            for agent in agents
+            for agent in working_agents
             if (candidate := bid(agent, task, load_penalty=load_penalty)) is not None
         ]
         if not candidates:
@@ -65,7 +61,7 @@ def auction_assign(
             continue
 
         winner = min(candidates, key=lambda b: (b.score, b.agent))
-        agent = next(a for a in agents if a.name == winner.agent)
+        agent = next(a for a in working_agents if a.name == winner.agent)
         assignments[task.task_id] = agent.name
         winning_bids[task.task_id] = winner.score
         agent.remaining_capacity -= task.load
