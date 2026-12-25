@@ -34,3 +34,8 @@ fails rather than returning a partial result when its node budget is exceeded.
 - A heuristic gap on one constructed instance is a counterexample, not a
   population-level performance estimate. Report results across a frozen
   instance suite before making general claims.
+
+
+## Exact-oracle benchmark
+
+`run_exact_benchmark.py` evaluates the greedy allocator against the exhaustive exact small-instance solver on 100 deterministic generated scenarios (three agents, six tasks by default). The objective is lexicographic: minimize unassigned task count first, then total sequential Euclidean travel distance. The benchmark reports task-coverage gaps, travel-distance gaps when coverage matches, objective-match rate, and exact-search node counts. CI executes the benchmark and archives all per-instance results. This measures the heuristic against an exact oracle for this simulator and generator only; it is not a production routing or global logistics optimality claim.
