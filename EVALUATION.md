@@ -39,3 +39,8 @@ fails rather than returning a partial result when its node budget is exceeded.
 ## Exact-oracle benchmark
 
 `run_exact_benchmark.py` evaluates the greedy allocator against the exhaustive exact small-instance solver on 100 deterministic generated scenarios (three agents, six tasks by default). The objective is lexicographic: minimize unassigned task count first, then total sequential Euclidean travel distance. The benchmark reports task-coverage gaps, travel-distance gaps when coverage matches, objective-match rate, and exact-search node counts. CI executes the benchmark and archives all per-instance results. This measures the heuristic against an exact oracle for this simulator and generator only; it is not a production routing or global logistics optimality claim.
+
+
+## Executed 100-instance result
+
+CI run `51772880325` completed 100 generated instances (three agents, six tasks each). The greedy allocator matched the exact lexicographic objective in 27/100 instances (27%). Its mean unassigned-task gap was 0.04, with a maximum gap of one task. In the 96 instances where both methods served the same number of tasks, the mean greedy-minus-exact travel-distance gap was 4.4027 distance units. The exact solver explored a mean of 568.4 search nodes per instance. This is a generator-specific synthetic result; it does not establish performance on road networks, time windows, stochastic travel or operational dispatch.
