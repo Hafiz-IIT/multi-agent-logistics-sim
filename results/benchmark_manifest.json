@@ -1,0 +1,19 @@
+{
+  "experiment": "greedy_vs_exact_100_instances_v1",
+  "status": "completed",
+  "workflow_run": "https://github.com/Hafiz-IIT/multi-agent-logistics-sim/actions/runs/51772880325",
+  "artifact_name": "multi-agent-greedy-vs-exact",
+  "instances": 100,
+  "agents_per_instance": 3,
+  "tasks_per_instance": 6,
+  "objective_match_rate": 0.27,
+  "mean_unassigned_task_gap": 0.04,
+  "max_unassigned_task_gap": 1,
+  "mean_travel_distance_gap_same_coverage": 4.402710460205454,
+  "travel_comparable_instances": 96,
+  "mean_exact_search_nodes": 568.4,
+  "limitations": [
+    "synthetic Euclidean sequential allocation",
+    "not a road-network or production dispatch benchmark"
+  ]
+}
