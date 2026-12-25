@@ -1,1 +1,1 @@
-Transparent multi-agent logistics allocation simulator with distance, load capacity and task feasibility constraints.
+Multi-agent logistics allocation simulator with capacity-constrained greedy heuristics and an exact small-instance reference solver for measuring assignment quality gaps.
