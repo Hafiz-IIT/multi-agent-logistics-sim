@@ -6,6 +6,8 @@
 - auction-style allocation with explicit bids
 - exhaustive exact small-instance reference solver (bounded to small cases)
 - greedy-versus-exact benchmark across 100 deterministic synthetic instances
+- multi-size scaling benchmark for greedy and auction heuristics against exact oracle
+- explicit exact-search node-limit cutoff reporting
 - capacity, position and unassigned-task updates
 - tests + CI, examples and architecture/research documentation
 
