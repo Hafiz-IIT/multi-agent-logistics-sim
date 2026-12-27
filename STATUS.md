@@ -1,22 +1,22 @@
 # Status
 
 ## Implemented
-- agent position/capacity state
-- task location/load model
-- Euclidean distance
-- nearest-feasible assignment
-- capacity updates
-- agent position updates
-- unassigned-task reporting
-- tests + CI
-- examples + architecture/research docs
+- agent position/capacity state and task location/load model
+- sequential nearest-feasible greedy assignment
+- auction-style allocation with explicit bids
+- exhaustive exact small-instance reference solver (bounded to small cases)
+- greedy-versus-exact benchmark across 100 deterministic synthetic instances
+- capacity, position and unassigned-task updates
+- tests + CI, examples and architecture/research documentation
+
+## Executed benchmark
+On the declared 100-instance generator (three agents, six tasks), greedy matched the exact lexicographic objective in 27/100 cases. Mean unassigned-task gap was 0.04; mean travel-distance gap was 4.4027 units across 96 same-coverage cases. See [CI run 51772880325](https://github.com/Hafiz-IIT/multi-agent-logistics-sim/actions/runs/51772880325).
 
 ## Not claimed
 - MARL training
-- optimality guarantee
-- real vehicle telemetry
-- traffic-aware dispatch
-- production fleet orchestration
+- optimality of the greedy or auction heuristics
+- road-network routing, time windows or traffic-aware dispatch
+- real vehicle telemetry or production fleet orchestration
 
 ## Boundary
-This is not multi-agent reinforcement learning, a real dispatch system, or an optimal assignment solver.
+The exact solver is an exponential small-instance oracle for the simulator's sequential Euclidean lexicographic objective. It is not a production planner or proof of global logistics optimality.
