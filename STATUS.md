@@ -22,3 +22,10 @@ On the declared 100-instance generator (three agents, six tasks), greedy matched
 
 ## Boundary
 The exact solver is an exponential small-instance oracle for the simulator's sequential Euclidean lexicographic objective. It is not a production planner or proof of global logistics optimality.
+
+
+## Executed scaling result
+
+Five seeded instances at each size were evaluated with a 100,000-node exact-search budget. Exact completion was 5/5 at 3×6 and 4×8, 4/5 at 5×10, and 0/5 at 6×12 (all five hit the node limit). Mean exact search nodes grew from 525 at 3×6 to 5,234 at 4×8 and 24,331 among solved 5×10 cases. The cutoff is therefore a real limitation, not a theoretical caveat. [CI run 52160223444](https://github.com/Hafiz-IIT/multi-agent-logistics-sim/actions/runs/52160223444).
+
+The separate 100-instance benchmark found greedy matched the exact objective in 27/100 cases; mean unassigned-task gap was 0.04 and mean travel-distance gap among same-coverage cases was 4.40 distance units.
