@@ -48,3 +48,8 @@ python -m unittest discover -s tests -v
 Simulation only. No claim of deployment in a real fleet or optimality under real-world routing constraints.
 
 Related: [Logistics Optimization Lab](https://github.com/Hafiz-IIT/logistics-optimization-lab) · [Port Operations Simulator](https://github.com/Hafiz-IIT/port-operations-simulator)
+
+
+## Scaling and cutoff protocol
+
+A second benchmark varies agent/task sizes (3×6, 4×8, 5×10, 6×12), measures greedy, auction and exact-solver runtime, and records task-count/travel-distance gaps when the exact oracle completes. The exact solver's node limit is explicit; cutoff cases are reported as unresolved, never labelled optimal. Results are archived with the existing 100-instance benchmark.
