@@ -49,3 +49,14 @@ CI run `51772880325` completed 100 generated instances (three agents, six tasks 
 ## Scaling and exact-search cutoff experiment
 
 `run_scaling_benchmark.py` evaluates 5 deterministic seeds at agent/task sizes 3×6, 4×8, 5×10 and 6×12. For each instance it times the sequential greedy heuristic, sequential auction, and exhaustive exact solver. It reports task-count gaps, travel-distance gaps when coverage matches, exact search nodes and node-limit cutoffs. The exact solver uses a 100,000-node budget; if the budget is exceeded, no optimality result is returned. This experiment measures scaling only for the synthetic sequential Euclidean allocator and does not establish fleet-scale performance.
+
+
+## Executed scaling result
+
+Five seeded instances per size were run with a 100,000-node exact-search budget:
+- 3 agents × 6 tasks: 5/5 exact completions; mean 525 search nodes; mean exact runtime 0.00033 s.
+- 4 × 8: 5/5; mean 5,234 nodes; mean 0.00285 s.
+- 5 × 10: 4/5; one cutoff; mean 24,331 nodes among solved cases; mean 0.0130 s.
+- 6 × 12: 0/5; all five hit the node limit.
+
+These results expose the exponential search cutoff. No objective gap is reported when the exact oracle does not complete. The 100-instance small benchmark had 27/100 greedy exact-objective matches, mean unassigned-task gap 0.04, and mean travel-distance gap 4.40 across 96 comparable instances. [CI run 52160223444](https://github.com/Hafiz-IIT/multi-agent-logistics-sim/actions/runs/52160223444).
