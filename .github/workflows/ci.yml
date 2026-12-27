@@ -21,14 +21,19 @@ jobs:
       - name: Run 100-instance greedy vs exact benchmark
         id: experiment
         run: python run_exact_benchmark.py
-      - name: Upload allocation benchmark
-        if: steps.experiment.outcome == 'success'
+      - name: Run allocator scaling and cutoff benchmark
+        id: scaling
+        run: python run_scaling_benchmark.py
+      - name: Upload allocation benchmark suite
+        if: steps.experiment.outcome == 'success' && steps.scaling.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: multi-agent-greedy-vs-exact
-          path: results/greedy_vs_exact_100_instances.json
+          path: |
+            results/greedy_vs_exact_100_instances.json
+            results/allocator_scaling_benchmark.json
           if-no-files-found: error
           retention-days: 90
-      - name: Fail workflow when tests or benchmark fail
-        if: steps.tests.outcome != 'success' || steps.experiment.outcome != 'success'
+      - name: Fail workflow when tests or benchmarks fail
+        if: steps.tests.outcome != 'success' || steps.experiment.outcome != 'success' || steps.scaling.outcome != 'success'
         run: exit 1
