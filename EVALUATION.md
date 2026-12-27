@@ -44,3 +44,8 @@ fails rather than returning a partial result when its node budget is exceeded.
 ## Executed 100-instance result
 
 CI run `51772880325` completed 100 generated instances (three agents, six tasks each). The greedy allocator matched the exact lexicographic objective in 27/100 instances (27%). Its mean unassigned-task gap was 0.04, with a maximum gap of one task. In the 96 instances where both methods served the same number of tasks, the mean greedy-minus-exact travel-distance gap was 4.4027 distance units. The exact solver explored a mean of 568.4 search nodes per instance. This is a generator-specific synthetic result; it does not establish performance on road networks, time windows, stochastic travel or operational dispatch.
+
+
+## Scaling and exact-search cutoff experiment
+
+`run_scaling_benchmark.py` evaluates 5 deterministic seeds at agent/task sizes 3×6, 4×8, 5×10 and 6×12. For each instance it times the sequential greedy heuristic, sequential auction, and exhaustive exact solver. It reports task-count gaps, travel-distance gaps when coverage matches, exact search nodes and node-limit cutoffs. The exact solver uses a 100,000-node budget; if the budget is exceeded, no optimality result is returned. This experiment measures scaling only for the synthetic sequential Euclidean allocator and does not establish fleet-scale performance.
